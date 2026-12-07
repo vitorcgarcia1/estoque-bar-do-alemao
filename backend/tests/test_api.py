@@ -112,6 +112,15 @@ class BarDoAlemaoApiTestCase(unittest.TestCase):
         )
         self.assertEqual(resp_del.status_code, 200)
 
+    def test_exportacao_csv_estoque(self):
+        resp = self.client.get("/api/estoque/exportar")
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("text/csv", resp.content_type)
+        conteudo = resp.data.decode("utf-8-sig")
+        self.assertIn("Produto;Categoria;Quantidade Atual", conteudo)
+        self.assertIn("Batata;Alimentos", conteudo)
+        self.assertIn("Água;Bebidas", conteudo)
+
 
 if __name__ == "__main__":
     unittest.main()

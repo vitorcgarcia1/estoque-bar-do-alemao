@@ -229,6 +229,7 @@
     const categoryFilter = document.getElementById("stockCategoryFilter");
     const statusFilter = document.getElementById("stockStatusFilter");
     const refreshBtn = document.getElementById("refreshStockBtn");
+    const exportCsvBtn = document.getElementById("exportStockCsvBtn");
 
     const kpiTotal = document.getElementById("kpiTotal");
     const kpiNormal = document.getElementById("kpiNormal");
@@ -469,6 +470,17 @@
     categoryFilter.addEventListener("change", loadStock);
     statusFilter.addEventListener("change", loadStock);
     refreshBtn.addEventListener("click", loadStock);
+
+    if (exportCsvBtn) {
+      exportCsvBtn.addEventListener("click", () => {
+        const params = new URLSearchParams();
+        if (searchInput.value.trim()) params.set("busca", searchInput.value.trim());
+        if (categoryFilter.value) params.set("categoria", categoryFilter.value);
+        if (statusFilter.value) params.set("status", statusFilter.value);
+        const query = params.toString();
+        window.location.href = `${API_BASE}/estoque/exportar${query ? `?${query}` : ""}`;
+      });
+    }
 
     loadStock();
   }
