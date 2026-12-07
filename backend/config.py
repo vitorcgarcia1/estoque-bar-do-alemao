@@ -10,9 +10,9 @@ class Config:
     DATABASE_PATH = os.environ.get(
         "DATABASE_PATH", os.path.join(BASE_DIR, "estoque.db")
     )
-    HOST = os.environ.get("FLASK_HOST", "127.0.0.1")
-    PORT = int(os.environ.get("FLASK_PORT", 5000))
-    DEBUG = os.environ.get("FLASK_DEBUG", "true").lower() == "true"
+    HOST = os.environ.get("FLASK_HOST", "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
+    PORT = int(os.environ.get("PORT", os.environ.get("FLASK_PORT", 5000)))
+    DEBUG = os.environ.get("FLASK_DEBUG", "false" if os.environ.get("PORT") else "true").lower() == "true"
     TOKEN_EXPIRATION_SECONDS = int(
         os.environ.get("TOKEN_EXPIRATION_SECONDS", 60 * 60 * 12)
     )
