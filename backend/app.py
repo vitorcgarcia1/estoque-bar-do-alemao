@@ -21,6 +21,13 @@ def create_app() -> Flask:
     init_db()
     register_routes(app)
 
+    @app.after_request
+    def apply_security_headers(response):
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        return response
+
     @app.route("/api/health", methods=["GET"])
     def health():
         return jsonify({"sucesso": True, "status": "online", "sistema": "Bar do Alemão - Controle de Estoque"}), 200

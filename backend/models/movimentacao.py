@@ -1,4 +1,4 @@
-from models.database import get_connection
+from models.database import database_connection
 
 
 class MovimentacaoModel:
@@ -11,8 +11,7 @@ class MovimentacaoModel:
 
     @staticmethod
     def listar(produto_id=None, tipo: str = "", busca: str = "", limite: int = 100):
-        conn = get_connection()
-        try:
+        with database_connection() as conn:
             query = """
                 SELECT
                     m.id,
@@ -49,8 +48,6 @@ class MovimentacaoModel:
 
             rows = conn.execute(query, params).fetchall()
             return [MovimentacaoModel.formatar_movimentacao(r) for r in rows]
-        finally:
-            conn.close()
 
     @staticmethod
     def criar(
@@ -60,8 +57,7 @@ class MovimentacaoModel:
         observacao: str = "",
         usuario: str = "Administrador",
     ):
-        conn = get_connection()
-        try:
+        with database_connection(commit=True) as conn:
             cursor = conn.execute(
                 """
                 INSERT INTO movimentacoes (produto_id, tipo, quantidade, observacao, usuario)
@@ -75,7 +71,6 @@ class MovimentacaoModel:
                     (usuario or "Administrador").strip(),
                 ),
             )
-            conn.commit()
             mov_id = cursor.lastrowid
 
             row = conn.execute(
@@ -98,5 +93,3 @@ class MovimentacaoModel:
                 (mov_id,),
             ).fetchone()
             return MovimentacaoModel.formatar_movimentacao(row)
-        finally:
-            conn.close()

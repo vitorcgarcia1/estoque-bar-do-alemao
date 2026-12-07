@@ -1,4 +1,4 @@
-from models.database import get_connection
+from models.database import database_connection
 
 
 class ProdutoModel:
@@ -19,8 +19,7 @@ class ProdutoModel:
 
     @staticmethod
     def listar(busca: str = "", categoria: str = "", status: str = ""):
-        conn = get_connection()
-        try:
+        with database_connection() as conn:
             query = """
                 SELECT id, nome, categoria, quantidade, unidade, estoque_minimo, criado_em, atualizado_em
                 FROM produtos
@@ -45,13 +44,10 @@ class ProdutoModel:
                 produtos = [p for p in produtos if p["status"] == status]
 
             return produtos
-        finally:
-            conn.close()
 
     @staticmethod
     def buscar_por_id(produto_id: int):
-        conn = get_connection()
-        try:
+        with database_connection() as conn:
             row = conn.execute(
                 """
                 SELECT id, nome, categoria, quantidade, unidade, estoque_minimo, criado_em, atualizado_em
@@ -61,13 +57,10 @@ class ProdutoModel:
                 (produto_id,),
             ).fetchone()
             return ProdutoModel.formatar_produto(row) if row else None
-        finally:
-            conn.close()
 
     @staticmethod
     def buscar_por_nome(nome: str):
-        conn = get_connection()
-        try:
+        with database_connection() as conn:
             row = conn.execute(
                 """
                 SELECT id, nome, categoria, quantidade, unidade, estoque_minimo, criado_em, atualizado_em
@@ -77,13 +70,10 @@ class ProdutoModel:
                 (nome,),
             ).fetchone()
             return ProdutoModel.formatar_produto(row) if row else None
-        finally:
-            conn.close()
 
     @staticmethod
     def criar(nome: str, categoria: str, quantidade: float, unidade: str, estoque_minimo: float):
-        conn = get_connection()
-        try:
+        with database_connection(commit=True) as conn:
             cursor = conn.execute(
                 """
                 INSERT INTO produtos (nome, categoria, quantidade, unidade, estoque_minimo)
@@ -91,16 +81,12 @@ class ProdutoModel:
                 """,
                 (nome.strip(), categoria.strip(), quantidade, unidade.strip(), estoque_minimo),
             )
-            conn.commit()
             produto_id = cursor.lastrowid
-        finally:
-            conn.close()
         return ProdutoModel.buscar_por_id(produto_id)
 
     @staticmethod
     def atualizar(produto_id: int, nome: str, categoria: str, unidade: str, estoque_minimo: float):
-        conn = get_connection()
-        try:
+        with database_connection(commit=True) as conn:
             conn.execute(
                 """
                 UPDATE produtos
@@ -113,15 +99,11 @@ class ProdutoModel:
                 """,
                 (nome.strip(), categoria.strip(), unidade.strip(), estoque_minimo, produto_id),
             )
-            conn.commit()
-        finally:
-            conn.close()
         return ProdutoModel.buscar_por_id(produto_id)
 
     @staticmethod
     def atualizar_quantidade(produto_id: int, nova_quantidade: float):
-        conn = get_connection()
-        try:
+        with database_connection(commit=True) as conn:
             conn.execute(
                 """
                 UPDATE produtos
@@ -131,17 +113,10 @@ class ProdutoModel:
                 """,
                 (nova_quantidade, produto_id),
             )
-            conn.commit()
-        finally:
-            conn.close()
         return ProdutoModel.buscar_por_id(produto_id)
 
     @staticmethod
     def excluir(produto_id: int) -> bool:
-        conn = get_connection()
-        try:
+        with database_connection(commit=True) as conn:
             cursor = conn.execute("DELETE FROM produtos WHERE id = ?", (produto_id,))
-            conn.commit()
             return cursor.rowcount > 0
-        finally:
-            conn.close()

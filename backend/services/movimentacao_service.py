@@ -1,5 +1,6 @@
 from models.produto import ProdutoModel
 from models.movimentacao import MovimentacaoModel
+from services.validators import sanitizar_texto, validar_numero
 
 
 class MovimentacaoService:
@@ -13,7 +14,9 @@ class MovimentacaoService:
     def registrar_movimentacao(dados: dict, usuario: str = "Administrador"):
         produto_id = dados.get("produto_id")
         tipo = (dados.get("tipo") or "").strip().lower()
-        observacao = (dados.get("observacao") or "").strip()
+        observacao = sanitizar_texto(
+            dados.get("observacao"), "Observação", obrigatorio=False, max_len=240
+        )
 
         try:
             produto_id = int(produto_id)
@@ -23,13 +26,7 @@ class MovimentacaoService:
         if tipo not in ("entrada", "saida"):
             raise ValueError("O tipo deve ser 'entrada' ou 'saida'.")
 
-        try:
-            quantidade = float(dados.get("quantidade"))
-        except (TypeError, ValueError):
-            raise ValueError("Quantidade deve ser um número válido.")
-
-        if quantidade <= 0:
-            raise ValueError("A quantidade deve ser maior que zero.")
+        quantidade = validar_numero(dados.get("quantidade"), "Quantidade")
 
         produto = ProdutoModel.buscar_por_id(produto_id)
         if not produto:

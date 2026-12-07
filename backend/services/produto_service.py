@@ -1,19 +1,9 @@
-import math
 from models.produto import ProdutoModel
 from models.movimentacao import MovimentacaoModel
+from services.validators import sanitizar_texto, validar_numero
 
 
 class ProdutoService:
-    @staticmethod
-    def _parse_numero(valor, campo: str) -> float:
-        try:
-            numero = float(valor)
-        except (TypeError, ValueError):
-            raise ValueError(f"{campo} deve ser um número válido.")
-        if not math.isfinite(numero):
-            raise ValueError(f"{campo} deve ser um número válido.")
-        return numero
-
     @staticmethod
     def listar_produtos(busca: str = "", categoria: str = "", status: str = ""):
         return ProdutoModel.listar(busca=busca, categoria=categoria, status=status)
@@ -49,30 +39,23 @@ class ProdutoService:
 
     @staticmethod
     def cadastrar_ou_movimentar(dados: dict, usuario: str = "Administrador"):
-        nome = (dados.get("nome") or "").strip()
-        categoria = (dados.get("categoria") or "").strip()
-        unidade = (dados.get("unidade") or "").strip().lower()
+        nome = sanitizar_texto(dados.get("nome"), "Nome do produto", max_len=100)
+        categoria = sanitizar_texto(dados.get("categoria"), "Categoria", max_len=60)
+        unidade = sanitizar_texto(
+            dados.get("unidade"), "Unidade de medida", max_len=30, minusculo=True
+        )
+        observacao = sanitizar_texto(
+            dados.get("observacao"), "Observação", obrigatorio=False, max_len=240
+        )
         tipo_mov = (dados.get("tipo_movimentacao") or "entrada").strip().lower()
-        observacao = (dados.get("observacao") or "").strip()
 
-        if not nome:
-            raise ValueError("O nome do produto é obrigatório.")
-        if not categoria:
-            raise ValueError("A categoria é obrigatória.")
-        if not unidade:
-            raise ValueError("A unidade de medida é obrigatória.")
         if tipo_mov not in ("entrada", "saida"):
             raise ValueError("Tipo de movimentação deve ser 'entrada' ou 'saida'.")
 
-        quantidade = ProdutoService._parse_numero(dados.get("quantidade"), "Quantidade")
-        estoque_minimo = ProdutoService._parse_numero(
-            dados.get("estoque_minimo"), "Estoque mínimo"
+        quantidade = validar_numero(dados.get("quantidade"), "Quantidade")
+        estoque_minimo = validar_numero(
+            dados.get("estoque_minimo"), "Estoque mínimo", permitir_zero=True
         )
-
-        if quantidade <= 0:
-            raise ValueError("A quantidade deve ser maior que zero.")
-        if estoque_minimo < 0:
-            raise ValueError("O estoque mínimo não pode ser negativo.")
 
         existente = ProdutoModel.buscar_por_nome(nome)
 
@@ -144,17 +127,23 @@ class ProdutoService:
         if not existente:
             raise LookupError("Produto não encontrado.")
 
-        nome = (dados.get("nome") or existente["nome"]).strip()
-        categoria = (dados.get("categoria") or existente["categoria"]).strip()
-        unidade = (dados.get("unidade") or existente["unidade"]).strip().lower()
-        estoque_minimo = ProdutoService._parse_numero(
-            dados.get("estoque_minimo", existente["estoque_minimo"]), "Estoque mínimo"
+        nome = sanitizar_texto(
+            dados.get("nome", existente["nome"]), "Nome do produto", max_len=100
         )
-
-        if not nome:
-            raise ValueError("O nome do produto é obrigatório.")
-        if estoque_minimo < 0:
-            raise ValueError("O estoque mínimo não pode ser negativo.")
+        categoria = sanitizar_texto(
+            dados.get("categoria", existente["categoria"]), "Categoria", max_len=60
+        )
+        unidade = sanitizar_texto(
+            dados.get("unidade", existente["unidade"]),
+            "Unidade de medida",
+            max_len=30,
+            minusculo=True,
+        )
+        estoque_minimo = validar_numero(
+            dados.get("estoque_minimo", existente["estoque_minimo"]),
+            "Estoque mínimo",
+            permitir_zero=True,
+        )
 
         outro = ProdutoModel.buscar_por_nome(nome)
         if outro and outro["id"] != produto_id:

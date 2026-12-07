@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 import sqlite3
 from werkzeug.security import generate_password_hash
 from config import Config
@@ -10,9 +11,23 @@ def get_connection():
     return conn
 
 
-def init_db():
+@contextmanager
+def database_connection(commit: bool = False):
+    """Gerencia o ciclo de vida da conexão SQLite com rollback em falhas e fechamento garantido."""
     conn = get_connection()
     try:
+        yield conn
+        if commit:
+            conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+def init_db():
+    with database_connection(commit=True) as conn:
         cursor = conn.cursor()
 
         cursor.execute(
@@ -59,9 +74,6 @@ def init_db():
         )
 
         _seed_initial_data(cursor)
-        conn.commit()
-    finally:
-        conn.close()
 
 
 def _seed_initial_data(cursor):

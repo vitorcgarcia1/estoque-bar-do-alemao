@@ -121,6 +121,29 @@ class BarDoAlemaoApiTestCase(unittest.TestCase):
         self.assertIn("Batata;Alimentos", conteudo)
         self.assertIn("Água;Bebidas", conteudo)
 
+    def test_sanitizacao_seguranca_e_headers_http(self):
+        resp_xss = self.client.post(
+            "/api/produtos",
+            headers=self.auth_headers,
+            json={
+                "nome": "<script>alert(1)</script>",
+                "categoria": "Alimentos",
+                "quantidade": 5,
+                "unidade": "kg",
+                "estoque_minimo": 1,
+                "tipo_movimentacao": "entrada",
+            },
+        )
+        self.assertEqual(resp_xss.status_code, 400)
+        self.assertIn("segurança", resp_xss.get_json()["erro"].lower())
+
+        resp_health = self.client.get("/api/health")
+        self.assertEqual(resp_health.headers.get("X-Content-Type-Options"), "nosniff")
+        self.assertEqual(resp_health.headers.get("X-Frame-Options"), "DENY")
+
+        from services.validators import neutralizar_formula_csv
+        self.assertEqual(neutralizar_formula_csv("=CMD('calc')"), "'=CMD('calc')")
+
 
 if __name__ == "__main__":
     unittest.main()

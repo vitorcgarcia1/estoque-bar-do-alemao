@@ -2,6 +2,7 @@ import csv
 import io
 from flask import Blueprint, Response, jsonify, request
 from services.produto_service import ProdutoService
+from services.validators import neutralizar_formula_csv
 
 estoque_bp = Blueprint("estoque", __name__, url_prefix="/api/estoque")
 
@@ -41,12 +42,12 @@ def exportar_estoque_csv():
     for item in dados["itens"]:
         writer.writerow(
             [
-                item["nome"],
-                item["categoria"],
+                neutralizar_formula_csv(item["nome"]),
+                neutralizar_formula_csv(item["categoria"]),
                 item["quantidade"],
-                item["unidade"],
+                neutralizar_formula_csv(item["unidade"]),
                 item["estoque_minimo"],
-                item["status_label"],
+                neutralizar_formula_csv(item["status_label"]),
             ]
         )
 

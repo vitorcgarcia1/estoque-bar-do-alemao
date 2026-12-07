@@ -1,11 +1,10 @@
-from models.database import get_connection
+from models.database import database_connection
 
 
 class UsuarioModel:
     @staticmethod
     def buscar_por_username(username: str):
-        conn = get_connection()
-        try:
+        with database_connection() as conn:
             row = conn.execute(
                 """
                 SELECT id, nome, username, senha_hash, perfil, criado_em
@@ -15,13 +14,10 @@ class UsuarioModel:
                 (username.strip(),),
             ).fetchone()
             return dict(row) if row else None
-        finally:
-            conn.close()
 
     @staticmethod
     def buscar_por_id(usuario_id: int):
-        conn = get_connection()
-        try:
+        with database_connection() as conn:
             row = conn.execute(
                 """
                 SELECT id, nome, username, perfil, criado_em
@@ -31,5 +27,3 @@ class UsuarioModel:
                 (usuario_id,),
             ).fetchone()
             return dict(row) if row else None
-        finally:
-            conn.close()
