@@ -73,3 +73,6 @@ bar-do-alemao/
 - `DELETE /api/produtos/<id>` — Remove produto
 - `GET /api/movimentacoes` — Histórico de entradas e saídas
 - `POST /api/movimentacoes` — Registra nova entrada ou saída de estoque
+
+
+Autor: Vitorcgarcia1
