@@ -3,6 +3,8 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.pyo
+.coverage
+htmlcov/
 .venv/
 venv/
 env/

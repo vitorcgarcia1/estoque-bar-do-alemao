@@ -144,6 +144,59 @@ class BarDoAlemaoApiTestCase(unittest.TestCase):
         from services.validators import neutralizar_formula_csv
         self.assertEqual(neutralizar_formula_csv("=CMD('calc')"), "'=CMD('calc')")
 
+    def test_filtros_detalhes_alertas_logout_e_rotas_frontend(self):
+        # Alertas e filtros de estoque/produtos
+        resp_alertas = self.client.get("/api/estoque/alertas")
+        self.assertEqual(resp_alertas.status_code, 200)
+        self.assertEqual(len(resp_alertas.get_json()["alertas"]), 1)
+
+        resp_filtro = self.client.get("/api/produtos?busca=Batata&categoria=Alimentos&status=normal")
+        self.assertEqual(resp_filtro.status_code, 200)
+        itens = resp_filtro.get_json()["produtos"]
+        self.assertEqual(len(itens), 1)
+        batata_id = itens[0]["id"]
+
+        # Detalhes do produto e erro 404 para produto inexistente
+        resp_det = self.client.get(f"/api/produtos/{batata_id}")
+        self.assertEqual(resp_det.status_code, 200)
+        self.assertEqual(resp_det.get_json()["produto"]["nome"], "Batata")
+        self.assertEqual(self.client.get("/api/produtos/99999").status_code, 404)
+
+        # Movimentação em produto já existente via POST /api/produtos (entrada e saída)
+        resp_add = self.client.post(
+            "/api/produtos",
+            headers=self.auth_headers,
+            json={
+                "nome": "Batata",
+                "categoria": "Alimentos",
+                "quantidade": 5,
+                "unidade": "kg",
+                "estoque_minimo": 5,
+                "tipo_movimentacao": "entrada",
+            },
+        )
+        self.assertEqual(resp_add.status_code, 200)
+        self.assertEqual(resp_add.get_json()["produto"]["quantidade"], 20)
+
+        # Listagem filtrada de movimentações
+        resp_movs = self.client.get(f"/api/movimentacoes?produto_id={batata_id}&tipo=entrada&busca=Batata")
+        self.assertEqual(resp_movs.status_code, 200)
+        self.assertGreaterEqual(len(resp_movs.get_json()["movimentacoes"]), 2)
+
+        # Logout, token inválido e rotas frontend/erro
+        self.assertEqual(self.client.post("/api/auth/logout").status_code, 200)
+        self.assertEqual(self.client.get("/api/auth/me").status_code, 401)
+        self.assertEqual(
+            self.client.get("/api/auth/me", headers={"Authorization": "Bearer invalido"}).status_code,
+            401,
+        )
+        with self.client.get("/") as resp_idx:
+            self.assertEqual(resp_idx.status_code, 200)
+        with self.client.get("/estoque.html") as resp_est_page:
+            self.assertEqual(resp_est_page.status_code, 200)
+        self.assertEqual(self.client.get("/pagina-inexistente").status_code, 404)
+        self.assertEqual(self.client.delete("/api/health").status_code, 405)
+
 
 if __name__ == "__main__":
     unittest.main()
