@@ -1,0 +1,40 @@
+name: Monitoramento de Disponibilidade (Health Check)
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/monitor.yml"
+
+jobs:
+  health-check:
+    name: Verificar Disponibilidade em Produção (/api/health)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Consultar endpoint de saúde em produção
+        run: |
+          URL="https://bar-do-alemao-estoque.onrender.com/api/health"
+          echo "Verificando disponibilidade de: $URL"
+          RESPONSE=$(curl -sS -w "\nHTTP_STATUS:%{http_code}\nTIME_TOTAL:%{time_total}" --max-time 60 "$URL")
+          BODY=$(echo "$RESPONSE" | sed '/^HTTP_STATUS:/,$d')
+          STATUS=$(echo "$RESPONSE" | grep "^HTTP_STATUS:" | cut -d: -f2)
+          TIME=$(echo "$RESPONSE" | grep "^TIME_TOTAL:" | cut -d: -f2)
+
+          echo "Status HTTP: $STATUS"
+          echo "Tempo de resposta: ${TIME}s"
+          echo "Payload: $BODY"
+
+          if [ "$STATUS" != "200" ]; then
+            echo "ALERTA: Aplicacao em estado DOWN (HTTP $STATUS)"
+            exit 1
+          fi
+
+          if ! echo "$BODY" | grep -q '"status":"online"\|"status": "online"'; then
+            echo "ALERTA: Resposta inesperada no health check"
+            exit 1
+          fi
+
+          echo "STATUS: UP - Servico Bar do Alemao operacional!"
