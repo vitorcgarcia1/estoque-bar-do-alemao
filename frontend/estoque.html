@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta de Estoque — Bar do Alemão</title>
+  <link rel="icon" type="image/png" href="assets/faviconAlemao.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="estoque">
+  <div class="app-layout">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <a href="estoque.html" aria-label="Bar do Alemão">
+          <img src="assets/logo.svg" alt="Bar do Alemão" />
+          <div class="brand-subtitle brand-subtitle--light">
+            <span>Parmegiana de Itu<br />Piracicaba</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu principal">
+        <a href="index.html" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>Início</span>
+        </a>
+        <a href="produtos.html" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+          <span>Cadastrar Produto</span>
+        </a>
+        <a href="estoque.html" class="nav-link active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <line x1="7" y1="9" x2="17" y2="9"/>
+            <line x1="7" y1="13" x2="17" y2="13"/>
+            <line x1="7" y1="17" x2="13" y2="17"/>
+          </svg>
+          <span>Consultar Estoque</span>
+        </a>
+        <a href="movimentacoes.html" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"/>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+          <span>Movimentações</span>
+        </a>
+        <a href="#" id="logoutLink" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sair</span>
+        </a>
+      </nav>
+
+      <!-- Ilustração decorativa dourada no rodapé da sidebar -->
+      <div class="sidebar-footer-art" aria-hidden="true">
+        <svg class="sidebar-watermark" viewBox="0 0 220 150" fill="none" stroke="#DFB85A" stroke-width="1.4">
+          <ellipse cx="72" cy="100" rx="34" ry="36"/>
+          <path d="M40 86 Q72 92 104 86 M40 114 Q72 120 104 114 M72 64 V136"/>
+          <polygon points="134,14 120,48 148,48"/>
+          <rect x="122" y="48" width="24" height="84"/>
+          <polygon points="176,42 152,70 200,70"/>
+          <rect x="155" y="70" width="42" height="62"/>
+          <path d="M155 90 H197 M155 110 H197 M176 70 V132"/>
+        </svg>
+        <svg class="sidebar-wave" viewBox="0 0 250 65" preserveAspectRatio="none">
+          <path d="M0,26 C70,4 165,12 250,56 L250,65 L0,65 Z" fill="#CFA141"/>
+          <path d="M0,34 C72,14 162,24 250,64 L250,65 L0,65 Z" fill="#083219"/>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <div class="topbar-spacer"></div>
+
+        <div class="user-menu">
+          <button type="button" id="userMenuBtn" class="user-menu-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+            </svg>
+            <span id="userDisplayName">Administrador</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div id="userDropdown" class="user-dropdown">
+            <div class="user-dropdown-header">
+              <strong id="dropdownUserName">Administrador</strong>
+              <span id="dropdownUserRole">Perfil: Administrador</span>
+            </div>
+            <button type="button" id="dropdownLogoutBtn" class="user-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Sair do sistema</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-icon-box" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="page-title">Consulta de Estoque</h1>
+              <p class="page-subtitle">Confira a quantidade dos produtos e fique atento aos alertas.</p>
+            </div>
+          </div>
+
+          <button type="button" id="refreshStockBtn" class="btn btn-soft">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            <span>Atualizar</span>
+          </button>
+        </div>
+
+        <hr class="gold-divider" />
+
+        <!-- Resumo rápido -->
+        <section class="kpi-strip" aria-label="Resumo do estoque">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Total de Produtos</div>
+              <div id="kpiTotal" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Estoque Normal</div>
+              <div id="kpiNormal" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-card--alert">
+            <div>
+              <div class="kpi-label">Estoque Baixo</div>
+              <div id="kpiLow" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Barra de filtros -->
+        <section class="toolbar" aria-label="Filtros de estoque">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="stockSearchInput" placeholder="Buscar produto por nome ou categoria..." />
+          </div>
+
+          <select id="stockCategoryFilter" class="filter-select" aria-label="Filtrar por categoria">
+            <option value="">Todas as categorias</option>
+          </select>
+
+          <select id="stockStatusFilter" class="filter-select" aria-label="Filtrar por status">
+            <option value="">Todos os status</option>
+            <option value="normal">Normal</option>
+            <option value="baixo">Estoque Baixo</option>
+          </select>
+
+          <a href="produtos.html" class="btn btn-primary">
+            <span>+ Novo Produto</span>
+          </a>
+        </section>
+
+        <!-- Tabela de estoque -->
+        <section class="table-card">
+          <div class="table-responsive">
+            <table class="stock-table">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th>Quantidade Atual</th>
+                  <th>Estoque Mínimo</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="stockTableBody">
+                <tr>
+                  <td colspan="6" class="empty-state">Carregando estoque...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Banner dinâmico de alerta -->
+        <section id="lowStockAlertBanner" class="alert-banner" style="display: none;" role="alert">
+          <div class="alert-banner-icon">!</div>
+          <div>
+            <h3>Atenção!</h3>
+            <p id="lowStockAlertText"></p>
+          </div>
+        </section>
+
+        <!-- Banner de dica -->
+        <section class="tip-banner">
+          <div class="tip-banner-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6"/>
+              <path d="M10 22h4"/>
+              <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Dica</h3>
+            <p>Mantenha o estoque em dia para evitar faltas e desperdício de alimentos.</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Detalhe dourado e verde no canto inferior direito -->
+      <svg class="page-bg-wave" viewBox="0 0 360 95" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M40,95 C155,70 265,42 360,8 L360,95 Z" fill="#CFA141"/>
+        <path d="M75,95 C185,72 285,48 360,22 L360,95 Z" fill="#0E4726"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Modal de Detalhes do Produto -->
+  <div id="productDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalProductTitle">Detalhes do Produto</h2>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalFeedback" class="feedback-banner" style="margin-top: 0; margin-bottom: 14px;">
+          <div class="feedback-banner-left">
+            <span id="modalFeedbackText"></span>
+          </div>
+        </div>
+
+        <div class="detail-grid" id="modalDetailGrid"></div>
+
+        <!-- Edição rápida dos dados -->
+        <h3 class="modal-section-title">Editar informações do produto</h3>
+        <form id="editProductForm" class="form-grid" style="gap: 12px;">
+          <input type="hidden" id="editProductId" />
+          <div class="form-group">
+            <label class="form-label" for="editProductName">Nome</label>
+            <input type="text" id="editProductName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editProductCategory">Categoria</label>
+            <select id="editProductCategory" class="form-select" required>
+              <option value="Alimentos">Alimentos</option>
+              <option value="Bebidas">Bebidas</option>
+              <option value="Insumos">Insumos</option>
+              <option value="Limpeza">Limpeza</option>
+              <option value="Descartáveis">Descartáveis</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editProductUnit">Unidade</label>
+            <select id="editProductUnit" class="form-select" required>
+              <option value="kg">kg</option>
+              <option value="unidades">unidades</option>
+              <option value="caixas">caixas</option>
+              <option value="litros">litros</option>
+              <option value="pacotes">pacotes</option>
+              <option value="garrafas">garrafas</option>
+              <option value="latas">latas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editProductMin">Estoque Mínimo</label>
+            <input type="number" id="editProductMin" class="form-control" min="0" step="any" required />
+          </div>
+          <div class="form-group full-width" style="flex-direction: row; gap: 10px; justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary btn-sm">Salvar alterações</button>
+          </div>
+        </form>
+
+        <h3 class="modal-section-title">Últimas movimentações</h3>
+        <div id="modalHistoryList" class="mini-history"></div>
+
+        <div class="modal-footer">
+          <button type="button" id="deleteProductBtn" class="btn btn-danger btn-sm">Excluir produto</button>
+          <a id="goToMovementLink" href="movimentacoes.html" class="btn btn-soft btn-sm">Registrar Entrada / Saída</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

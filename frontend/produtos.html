@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Produto — Bar do Alemão</title>
+  <link rel="icon" type="image/png" href="assets/faviconAlemao.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="produtos">
+  <div class="app-layout">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <a href="estoque.html" aria-label="Bar do Alemão">
+          <img src="assets/logo.svg" alt="Bar do Alemão" />
+          <div class="brand-subtitle brand-subtitle--light">
+            <span>Parmegiana de Itu<br />Piracicaba</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu principal">
+        <a href="index.html" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>Início</span>
+        </a>
+        <a href="produtos.html" class="nav-link active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+          <span>Cadastrar Produto</span>
+        </a>
+        <a href="estoque.html" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <line x1="7" y1="9" x2="17" y2="9"/>
+            <line x1="7" y1="13" x2="17" y2="13"/>
+            <line x1="7" y1="17" x2="13" y2="17"/>
+          </svg>
+          <span>Consultar Estoque</span>
+        </a>
+        <a href="movimentacoes.html" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"/>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+          <span>Movimentações</span>
+        </a>
+        <a href="#" id="logoutLink" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sair</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer-art" aria-hidden="true">
+        <svg class="sidebar-watermark" viewBox="0 0 220 150" fill="none" stroke="#DFB85A" stroke-width="1.4">
+          <ellipse cx="72" cy="100" rx="34" ry="36"/>
+          <path d="M40 86 Q72 92 104 86 M40 114 Q72 120 104 114 M72 64 V136"/>
+          <polygon points="134,14 120,48 148,48"/>
+          <rect x="122" y="48" width="24" height="84"/>
+          <polygon points="176,42 152,70 200,70"/>
+          <rect x="155" y="70" width="42" height="62"/>
+          <path d="M155 90 H197 M155 110 H197 M176 70 V132"/>
+        </svg>
+        <svg class="sidebar-wave" viewBox="0 0 250 65" preserveAspectRatio="none">
+          <path d="M0,26 C70,4 165,12 250,56 L250,65 L0,65 Z" fill="#CFA141"/>
+          <path d="M0,34 C72,14 162,24 250,64 L250,65 L0,65 Z" fill="#083219"/>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <div class="topbar-spacer"></div>
+
+        <div class="user-menu">
+          <button type="button" id="userMenuBtn" class="user-menu-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+            </svg>
+            <span id="userDisplayName">Administrador</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div id="userDropdown" class="user-dropdown">
+            <div class="user-dropdown-header">
+              <strong id="dropdownUserName">Administrador</strong>
+              <span id="dropdownUserRole">Perfil: Administrador</span>
+            </div>
+            <button type="button" id="dropdownLogoutBtn" class="user-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Sair do sistema</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-icon-box page-icon-box--solid" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="#0E4726">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.4 7.8 12 11.4 5.6 7.8 12 4.3zM5 9.6l6 3.4v6.7l-6-3.3V9.6zm14 6.8l-6 3.3V13l6-3.4v6.8z"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="page-title">Cadastro de Produto</h1>
+              <p class="page-subtitle">Adicione um novo produto ou registre uma movimentação no estoque.</p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="gold-divider" />
+
+        <div class="form-layout">
+          <form id="productForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="produtoNome">
+                  Nome do Produto <span class="req">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="produtoNome"
+                  name="nome"
+                  class="form-control"
+                  placeholder="Ex.: Arroz, Batata, Chopp..."
+                  list="existingProductsList"
+                  required
+                />
+                <datalist id="existingProductsList"></datalist>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="produtoCategoria">
+                  Categoria <span class="req">*</span>
+                </label>
+                <div class="select-with-icon">
+                  <span class="field-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+                      <path d="M7 2v20"/>
+                      <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+                    </svg>
+                  </span>
+                  <select id="produtoCategoria" name="categoria" class="form-select" required>
+                    <option value="Alimentos">Alimentos</option>
+                    <option value="Bebidas">Bebidas</option>
+                    <option value="Insumos">Insumos</option>
+                    <option value="Limpeza">Limpeza</option>
+                    <option value="Descartáveis">Descartáveis</option>
+                    <option value="Outros">Outros</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="produtoQuantidade">
+                  Quantidade <span class="req">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="produtoQuantidade"
+                  name="quantidade"
+                  class="form-control"
+                  placeholder="Ex.: 20"
+                  min="0.01"
+                  step="any"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="produtoUnidade">
+                  Unidade de Medida <span class="req">*</span>
+                </label>
+                <div class="select-with-icon">
+                  <span class="field-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v18"/>
+                      <path d="M5 7h14"/>
+                      <path d="M5 7l-2 6h4l-2-6z"/>
+                      <path d="M19 7l-2 6h4l-2-6z"/>
+                      <path d="M8 21h8"/>
+                    </svg>
+                  </span>
+                  <select id="produtoUnidade" name="unidade" class="form-select" required>
+                    <option value="kg">Kg</option>
+                    <option value="unidades">Unidades</option>
+                    <option value="caixas">Caixas</option>
+                    <option value="litros">Litros</option>
+                    <option value="pacotes">Pacotes</option>
+                    <option value="garrafas">Garrafas</option>
+                    <option value="latas">Latas</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="produtoMinimo">
+                  Estoque Mínimo <span class="req">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="produtoMinimo"
+                  name="estoque_minimo"
+                  class="form-control"
+                  placeholder="Ex.: 5"
+                  min="0"
+                  step="any"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="produtoObs">
+                  Observação <span style="font-weight: 500; color: var(--text-muted);">(opcional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="produtoObs"
+                  name="observacao"
+                  class="form-control"
+                  placeholder="Ex.: Compra fornecedor semanal"
+                />
+              </div>
+
+              <div class="form-group full-width">
+                <span class="form-label">
+                  Tipo de Movimentação <span class="req">*</span>
+                </span>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="tipo_movimentacao" value="entrada" checked />
+                    <span>Entrada</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="tipo_movimentacao" value="saida" />
+                    <span>Saída</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="saveProductBtn" class="btn btn-primary">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <polyline points="17 21 17 13 7 13 7 21"/>
+                  <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                <span>Salvar</span>
+              </button>
+
+              <a href="estoque.html" class="btn btn-outline">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 14 4 9 9 4"/>
+                  <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+                </svg>
+                <span>Voltar</span>
+              </a>
+            </div>
+          </form>
+
+          <!-- Card lateral de Informações -->
+          <aside class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-icon">i</span>
+              <h3>Informações</h3>
+            </div>
+            <p>
+              Preencha os campos ao lado para cadastrar o produto e registrar a movimentação no estoque.
+            </p>
+            <ul class="info-checklist">
+              <li>
+                <span class="check-dot">&#10003;</span>
+                <span>Campos obrigatórios (*)</span>
+              </li>
+              <li>
+                <span class="check-dot">&#10003;</span>
+                <span>Quantidade deve ser um número válido</span>
+              </li>
+              <li>
+                <span class="check-dot">&#10003;</span>
+                <span>Estoque mínimo não pode ser negativo</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- Banner de feedback -->
+        <div id="productFeedback" class="feedback-banner feedback-banner--success" role="status">
+          <div class="feedback-banner-left">
+            <span id="productFeedbackIcon" class="check-dot">&#10003;</span>
+            <span id="productFeedbackText">Produto cadastrado com sucesso!</span>
+          </div>
+          <button type="button" id="closeProductFeedback" class="feedback-close" aria-label="Fechar aviso">&times;</button>
+        </div>
+      </main>
+
+      <svg class="page-bg-wave" viewBox="0 0 360 95" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M40,95 C155,70 265,42 360,8 L360,95 Z" fill="#CFA141"/>
+        <path d="M75,95 C185,72 285,48 360,22 L360,95 Z" fill="#0E4726"/>
+      </svg>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

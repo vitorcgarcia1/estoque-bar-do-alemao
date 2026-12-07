@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movimentações de Estoque — Bar do Alemão</title>
+  <link rel="icon" type="image/png" href="assets/faviconAlemao.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="movimentacoes">
+  <div class="app-layout">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <a href="estoque.html" aria-label="Bar do Alemão">
+          <img src="assets/logo.svg" alt="Bar do Alemão" />
+          <div class="brand-subtitle brand-subtitle--light">
+            <span>Parmegiana de Itu<br />Piracicaba</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu principal">
+        <a href="index.html" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>Início</span>
+        </a>
+        <a href="produtos.html" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+          <span>Cadastrar Produto</span>
+        </a>
+        <a href="estoque.html" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <line x1="7" y1="9" x2="17" y2="9"/>
+            <line x1="7" y1="13" x2="17" y2="13"/>
+            <line x1="7" y1="17" x2="13" y2="17"/>
+          </svg>
+          <span>Consultar Estoque</span>
+        </a>
+        <a href="movimentacoes.html" class="nav-link active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"/>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+          <span>Movimentações</span>
+        </a>
+        <a href="#" id="logoutLink" class="nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sair</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer-art" aria-hidden="true">
+        <svg class="sidebar-watermark" viewBox="0 0 220 150" fill="none" stroke="#DFB85A" stroke-width="1.4">
+          <ellipse cx="72" cy="100" rx="34" ry="36"/>
+          <path d="M40 86 Q72 92 104 86 M40 114 Q72 120 104 114 M72 64 V136"/>
+          <polygon points="134,14 120,48 148,48"/>
+          <rect x="122" y="48" width="24" height="84"/>
+          <polygon points="176,42 152,70 200,70"/>
+          <rect x="155" y="70" width="42" height="62"/>
+          <path d="M155 90 H197 M155 110 H197 M176 70 V132"/>
+        </svg>
+        <svg class="sidebar-wave" viewBox="0 0 250 65" preserveAspectRatio="none">
+          <path d="M0,26 C70,4 165,12 250,56 L250,65 L0,65 Z" fill="#CFA141"/>
+          <path d="M0,34 C72,14 162,24 250,64 L250,65 L0,65 Z" fill="#083219"/>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <div class="topbar-spacer"></div>
+
+        <div class="user-menu">
+          <button type="button" id="userMenuBtn" class="user-menu-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+            </svg>
+            <span id="userDisplayName">Administrador</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div id="userDropdown" class="user-dropdown">
+            <div class="user-dropdown-header">
+              <strong id="dropdownUserName">Administrador</strong>
+              <span id="dropdownUserRole">Perfil: Administrador</span>
+            </div>
+            <button type="button" id="dropdownLogoutBtn" class="user-dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Sair do sistema</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-icon-box" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"/>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                <polyline points="7 23 3 19 7 15"/>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="page-title">Movimentações de Estoque</h1>
+              <p class="page-subtitle">Registre entradas e saídas e acompanhe todo o histórico em tempo real.</p>
+            </div>
+          </div>
+
+          <button type="button" id="refreshMovBtn" class="btn btn-soft">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            <span>Atualizar</span>
+          </button>
+        </div>
+
+        <hr class="gold-divider" />
+
+        <!-- Formulário de nova movimentação -->
+        <section class="panel-card">
+          <h2 class="panel-card-title">Nova Movimentação</h2>
+          <form id="movimentacaoForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="movProduto">
+                Produto <span class="req">*</span>
+              </label>
+              <select id="movProduto" name="produto_id" class="form-select" required>
+                <option value="">Carregando produtos...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="movQuantidade">
+                Quantidade <span class="req">*</span>
+              </label>
+              <input
+                type="number"
+                id="movQuantidade"
+                name="quantidade"
+                class="form-control"
+                placeholder="Ex.: 5"
+                min="0.01"
+                step="any"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">
+                Tipo de Movimentação <span class="req">*</span>
+              </span>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="mov_tipo" value="entrada" checked />
+                  <span>Entrada</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="mov_tipo" value="saida" />
+                  <span>Saída</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="movObservacao">Observação</label>
+              <input
+                type="text"
+                id="movObservacao"
+                name="observacao"
+                class="form-control"
+                placeholder="Ex.: Reposição fornecedor / Uso na cozinha"
+              />
+            </div>
+
+            <div class="form-group full-width" style="flex-direction: row; gap: 12px; align-items: center;">
+              <button type="submit" id="saveMovBtn" class="btn btn-primary">
+                <span>Registrar Movimentação</span>
+              </button>
+              <a href="estoque.html" class="btn btn-outline">Voltar ao Estoque</a>
+            </div>
+          </form>
+
+          <div id="movFeedback" class="feedback-banner feedback-banner--success" role="status">
+            <div class="feedback-banner-left">
+              <span id="movFeedbackIcon" class="check-dot">&#10003;</span>
+              <span id="movFeedbackText"></span>
+            </div>
+            <button type="button" id="closeMovFeedback" class="feedback-close" aria-label="Fechar aviso">&times;</button>
+          </div>
+        </section>
+
+        <!-- Filtros do Histórico -->
+        <section class="toolbar" aria-label="Filtros do histórico">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="movSearchInput" placeholder="Buscar por produto, observação ou responsável..." />
+          </div>
+
+          <select id="movTypeFilter" class="filter-select" aria-label="Filtrar por tipo">
+            <option value="">Todos os tipos</option>
+            <option value="entrada">Entradas</option>
+            <option value="saida">Saídas</option>
+          </select>
+        </section>
+
+        <!-- Tabela de Histórico -->
+        <section class="table-card">
+          <div class="table-responsive">
+            <table class="stock-table">
+              <thead>
+                <tr>
+                  <th>Data / Hora</th>
+                  <th>Produto</th>
+                  <th>Tipo</th>
+                  <th>Quantidade</th>
+                  <th>Observação</th>
+                  <th>Responsável</th>
+                </tr>
+              </thead>
+              <tbody id="movTableBody">
+                <tr>
+                  <td colspan="6" class="empty-state">Carregando histórico...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <svg class="page-bg-wave" viewBox="0 0 360 95" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M40,95 C155,70 265,42 360,8 L360,95 Z" fill="#CFA141"/>
+        <path d="M75,95 C185,72 285,48 360,22 L360,95 Z" fill="#0E4726"/>
+      </svg>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

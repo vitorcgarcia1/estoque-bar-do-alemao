@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.venv/
+venv/
+env/
+
+# Banco de dados local gerado automaticamente
+backend/*.db
+*.sqlite3
+
+# Variáveis de ambiente
+.env
+
+# IDEs / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

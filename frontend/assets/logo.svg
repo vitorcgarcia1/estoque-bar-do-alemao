@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 195" fill="none" role="img" aria-label="Bar do Alemão - Parmegiana de Itu Piracicaba">
+  <defs>
+    <linearGradient id="barrelWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B4B19"/>
+      <stop offset="45%" stop-color="#C87D32"/>
+      <stop offset="75%" stop-color="#A85E1E"/>
+      <stop offset="100%" stop-color="#6F370E"/>
+    </linearGradient>
+    <linearGradient id="beerGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C84C"/>
+      <stop offset="100%" stop-color="#C97F17"/>
+    </linearGradient>
+    <linearGradient id="plaqueBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#F3E8CE"/>
+    </linearGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9A7228"/>
+      <stop offset="50%" stop-color="#DFB85A"/>
+      <stop offset="100%" stop-color="#9A7228"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wheat Stalks Left -->
+  <g stroke="#D9A841" stroke-width="2" stroke-linecap="round">
+    <path d="M108 112 Q84 78 68 48" fill="none"/>
+    <ellipse cx="75" cy="57" rx="4.5" ry="9" transform="rotate(-38 75 57)" fill="#E4B854" stroke="#9D7221" stroke-width="1"/>
+    <ellipse cx="83" cy="69" rx="4.5" ry="9" transform="rotate(-32 83 69)" fill="#E4B854" stroke="#9D7221" stroke-width="1"/>
+    <ellipse cx="91" cy="82" rx="4.5" ry="9" transform="rotate(-28 91 82)" fill="#E4B854" stroke="#9D7221" stroke-width="1"/>
+    <ellipse cx="66" cy="67" rx="4" ry="8" transform="rotate(-70 66 67)" fill="#F0CA6C" stroke="#9D7221" stroke-width="1"/>
+    <ellipse cx="74" cy="79" rx="4" ry="8" transform="rotate(-65 74 79)" fill="#F0CA6C" stroke="#9D7221" stroke-width="1"/>
+  </g>
+
+  <!-- Wheat Stalks Right -->
+  <g stroke="#D9A841" stroke-width="2" stroke-linecap="round">
+    <path d="M254 110 Q276 80 288 56" fill="none"/>
+    <ellipse cx="282" cy="64" rx="4" ry="8" transform="rotate(34 282 64)" fill="#E4B854" stroke="#9D7221" stroke-width="1"/>
+    <ellipse cx="274" cy="76" rx="4" ry="8" transform="rotate(28 274 76)" fill="#E4B854" stroke="#9D7221" stroke-width="1"/>
+    <ellipse cx="266" cy="89" rx="4" ry="8" transform="rotate(24 266 89)" fill="#E4B854" stroke="#9D7221" stroke-width="1"/>
+  </g>
+
+  <!-- Bavarian Castle & Half-Timbered Houses (Right) -->
+  <g>
+    <!-- Tall green spire tower -->
+    <polygon points="198,10 183,46 213,46" fill="#1C6B42" stroke="#133D26" stroke-width="1.5"/>
+    <line x1="198" y1="4" x2="198" y2="11" stroke="#D4A642" stroke-width="2"/>
+    <rect x="185" y="46" width="26" height="62" fill="#E8DFC8" stroke="#3B352C" stroke-width="1.4"/>
+    <rect x="193" y="54" width="10" height="14" rx="5" fill="#2A4236"/>
+    <rect x="193" y="76" width="10" height="13" rx="2" fill="#2A4236"/>
+
+    <!-- Center gable house -->
+    <polygon points="228,36 205,64 251,64" fill="#2A5B44" stroke="#183829" stroke-width="1.5"/>
+    <rect x="208" y="64" width="40" height="44" fill="#F2EAD8" stroke="#3B352C" stroke-width="1.4"/>
+    <!-- Half-timber beams -->
+    <path d="M208 78 H248 M208 92 H248 M228 64 V108 M218 64 L228 78 L238 64" stroke="#4F3B27" stroke-width="1.6"/>
+    <rect x="213" y="81" width="8" height="9" fill="#354B3E"/>
+    <rect x="235" y="81" width="8" height="9" fill="#354B3E"/>
+
+    <!-- Far right red-roof turret -->
+    <polygon points="256,52 243,72 269,72" fill="#9D3C27" stroke="#4D1E13" stroke-width="1.4"/>
+    <rect x="245" y="72" width="22" height="36" fill="#E6DAC1" stroke="#3B352C" stroke-width="1.4"/>
+    <path d="M245 86 H267 M256 72 V108" stroke="#4F3B27" stroke-width="1.4"/>
+    <rect x="252" y="76" width="8" height="8" fill="#2B3D32"/>
+  </g>
+
+  <!-- Oak Beer Barrel (Center-Left) -->
+  <g>
+    <ellipse cx="152" cy="76" rx="41" ry="42" fill="url(#barrelWood)" stroke="#4E260A" stroke-width="2"/>
+    <!-- Stave vertical arcs -->
+    <path d="M135 37 Q122 76 135 115" stroke="#5A2C0C" stroke-width="1.4" fill="none"/>
+    <path d="M152 34 V118" stroke="#5A2C0C" stroke-width="1.4" fill="none"/>
+    <path d="M169 37 Q182 76 169 115" stroke="#5A2C0C" stroke-width="1.4" fill="none"/>
+    <!-- Iron hoops -->
+    <path d="M115 57 Q152 63 189 57" stroke="#3B3E40" stroke-width="4.5" fill="none"/>
+    <path d="M115 95 Q152 101 189 95" stroke="#3B3E40" stroke-width="4.5" fill="none"/>
+    <!-- Tap / Bung -->
+    <circle cx="152" cy="83" r="5" fill="#4A240A" stroke="#D9A841" stroke-width="1.5"/>
+  </g>
+
+  <!-- Beer Mug (Left Foreground) -->
+  <g>
+    <!-- Mug handle -->
+    <path d="M90 77 C76 77 76 105 90 105" stroke="#D9982E" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- Mug body -->
+    <rect x="88" y="69" width="37" height="42" rx="5" fill="url(#beerGold)" stroke="#70410D" stroke-width="2"/>
+    <!-- Glass flutes -->
+    <line x1="97" y1="76" x2="97" y2="104" stroke="#FFE79E" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+    <line x1="107" y1="76" x2="107" y2="104" stroke="#FFE79E" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+    <line x1="117" y1="76" x2="117" y2="104" stroke="#FFE79E" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+    <!-- Creamy Foam -->
+    <path d="M85 71 C83 61 92 55 100 59 C104 51 116 52 119 60 C127 59 131 66 127 72 C122 76 116 74 113 79 C109 84 103 75 99 74 C93 74 88 76 85 71 Z" fill="#FFFDF6" stroke="#D4B77C" stroke-width="1.5"/>
+  </g>
+
+  <!-- Ornate Plaque Banner -->
+  <g>
+    <!-- Outer frame -->
+    <path d="M46 107 L60 107 C64 107 67 104 68 100 L292 100 C293 104 296 107 300 107 L314 107 L314 117 C319 120 322 125 322 132 C322 139 319 144 314 147 L314 157 L300 157 C296 157 293 160 292 164 L68 164 C67 160 64 157 60 157 L46 157 L46 147 C41 144 38 139 38 132 C38 125 41 120 46 117 Z" fill="url(#plaqueBg)" stroke="#4C3319" stroke-width="3"/>
+    <!-- Inner golden border -->
+    <path d="M52 112 L64 112 C68 112 71 109 72 106 L288 106 C289 109 292 112 296 112 L308 112 L308 120 C312 123 315 127 315 132 C315 137 312 141 308 144 L308 152 L296 152 C292 152 289 155 288 158 L72 158 C71 155 68 152 64 152 L52 152 L52 144 C48 141 45 137 45 132 C45 127 48 123 52 120 Z" fill="none" stroke="url(#goldStroke)" stroke-width="1.6"/>
+    <!-- Brand Name -->
+    <text x="180" y="143" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-weight="900" font-size="33" letter-spacing="0.4" fill="#123822">Bar do Alemão</text>
+  </g>
+</svg>
