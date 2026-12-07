@@ -9,6 +9,88 @@
 
   const STORAGE_TOKEN = "bda_token";
   const STORAGE_USER = "bda_usuario";
+  const STORAGE_CONTRAST = "bda_high_contrast";
+  const STORAGE_FONT_SCALE = "bda_font_scale";
+
+  /* =========================================================
+     ACESSIBILIDADE (Alto Contraste + Fonte Dinâmica)
+     ========================================================= */
+  function applyAccessibilityState() {
+    const isHighContrast = localStorage.getItem(STORAGE_CONTRAST) === "true";
+    const fontScale = localStorage.getItem(STORAGE_FONT_SCALE) || "100";
+
+    document.body.classList.toggle("high-contrast", isHighContrast);
+    if (fontScale === "100") {
+      document.documentElement.removeAttribute("data-font-scale");
+    } else {
+      document.documentElement.setAttribute("data-font-scale", fontScale);
+    }
+
+    const contrastBtn = document.getElementById("a11yContrastToggle");
+    if (contrastBtn) {
+      contrastBtn.setAttribute("aria-pressed", String(isHighContrast));
+      contrastBtn.classList.toggle("is-active", isHighContrast);
+    }
+
+    const incBtn = document.getElementById("a11yFontInc");
+    const resetBtn = document.getElementById("a11yFontReset");
+    if (incBtn) incBtn.classList.toggle("is-active", fontScale !== "100");
+    if (resetBtn) resetBtn.classList.toggle("is-active", fontScale === "100");
+
+    const statusPill = document.getElementById("a11yStatusPill");
+    if (statusPill) {
+      const partes = [];
+      if (isHighContrast) partes.push("Alto Contraste ATIVO");
+      if (fontScale !== "100") partes.push(`Fonte ampliada (${fontScale}%)`);
+      statusPill.textContent = partes.length
+        ? `Acessibilidade ativa: ${partes.join(" • ")}`
+        : "";
+    }
+  }
+
+  function initAccessibilityControls() {
+    applyAccessibilityState();
+
+    const decBtn = document.getElementById("a11yFontDec");
+    const resetBtn = document.getElementById("a11yFontReset");
+    const incBtn = document.getElementById("a11yFontInc");
+    const contrastBtn = document.getElementById("a11yContrastToggle");
+
+    const scales = ["100", "115", "130"];
+
+    if (incBtn) {
+      incBtn.addEventListener("click", () => {
+        const atual = localStorage.getItem(STORAGE_FONT_SCALE) || "100";
+        const idx = Math.min(scales.indexOf(atual) + 1, scales.length - 1);
+        localStorage.setItem(STORAGE_FONT_SCALE, scales[idx]);
+        applyAccessibilityState();
+      });
+    }
+
+    if (decBtn) {
+      decBtn.addEventListener("click", () => {
+        const atual = localStorage.getItem(STORAGE_FONT_SCALE) || "100";
+        const idx = Math.max(scales.indexOf(atual) - 1, 0);
+        localStorage.setItem(STORAGE_FONT_SCALE, scales[idx]);
+        applyAccessibilityState();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        localStorage.setItem(STORAGE_FONT_SCALE, "100");
+        applyAccessibilityState();
+      });
+    }
+
+    if (contrastBtn) {
+      contrastBtn.addEventListener("click", () => {
+        const atual = localStorage.getItem(STORAGE_CONTRAST) === "true";
+        localStorage.setItem(STORAGE_CONTRAST, String(!atual));
+        applyAccessibilityState();
+      });
+    }
+  }
 
   /* =========================================================
      UTILITÁRIOS
@@ -745,6 +827,7 @@
      INICIALIZAÇÃO POR PÁGINA
      ========================================================= */
   document.addEventListener("DOMContentLoaded", () => {
+    initAccessibilityControls();
     const page = document.body.dataset.page;
     if (page === "login") initLoginPage();
     if (page === "estoque") initEstoquePage();

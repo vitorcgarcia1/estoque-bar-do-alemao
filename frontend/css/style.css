@@ -1572,3 +1572,324 @@ textarea {
     align-items: stretch;
   }
 }
+
+/* =========================================================
+   ACESSIBILIDADE (Barra de Controles, Foco, Fonte e Alto Contraste)
+   ========================================================= */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--green-900);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 3px solid var(--gold-400);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+html[data-font-scale="115"] {
+  font-size: 18.5px;
+}
+
+html[data-font-scale="130"] {
+  font-size: 21px;
+}
+
+.a11y-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 14px;
+  flex-wrap: wrap;
+}
+
+.a11y-toolbar--floating {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 50;
+  margin-right: 0;
+  background: rgba(14, 71, 38, 0.92);
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(224, 185, 99, 0.55);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.a11y-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.a11y-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.a11y-btn.is-active {
+  background: #ffe600;
+  color: #000000;
+  border-color: #ffe600;
+}
+
+.a11y-status-pill {
+  display: none;
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #000000;
+  color: #ffe600;
+  border: 2px solid #ffe600;
+  font-weight: 800;
+  font-size: 0.9rem;
+  align-items: center;
+  gap: 10px;
+}
+
+body.high-contrast .a11y-status-pill,
+html[data-font-scale="115"] .a11y-status-pill,
+html[data-font-scale="130"] .a11y-status-pill {
+  display: inline-flex;
+}
+
+/* MODO ALTO CONTRASTE (WCAG AAA) */
+body.high-contrast {
+  background: #000000;
+  color: #ffffff;
+}
+
+body.high-contrast .app-layout,
+body.high-contrast .app-main,
+body.high-contrast .content-wrapper {
+  background: #000000;
+  color: #ffffff;
+}
+
+body.high-contrast .sidebar,
+body.high-contrast .topbar {
+  background: #0b0b0b;
+  border-bottom: 2px solid #ffe600;
+  box-shadow: none;
+}
+
+body.high-contrast .sidebar {
+  border-bottom: none;
+  border-right: 2px solid #ffe600;
+}
+
+body.high-contrast .nav-link {
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+body.high-contrast .nav-link:hover {
+  background: #1c1c1c;
+  border-color: #ffe600;
+}
+
+body.high-contrast .nav-link.active {
+  background: #ffe600;
+  color: #000000;
+  font-weight: 800;
+}
+
+body.high-contrast .page-title,
+body.high-contrast .login-title,
+body.high-contrast .panel-card-title,
+body.high-contrast .modal-section-title,
+body.high-contrast .kpi-value,
+body.high-contrast .alert-banner h3,
+body.high-contrast .tip-banner h3,
+body.high-contrast .info-card h3 {
+  color: #ffe600;
+}
+
+body.high-contrast .page-subtitle,
+body.high-contrast .login-tagline,
+body.high-contrast .kpi-label,
+body.high-contrast .form-label,
+body.high-contrast .alert-banner p,
+body.high-contrast .tip-banner p,
+body.high-contrast .info-card p,
+body.high-contrast .info-checklist li,
+body.high-contrast .product-name,
+body.high-contrast .detail-item strong,
+body.high-contrast .detail-item span {
+  color: #ffffff;
+}
+
+body.high-contrast .gold-divider {
+  background: #ffe600;
+  height: 3px;
+}
+
+body.high-contrast .page-icon-box,
+body.high-contrast .kpi-badge,
+body.high-contrast .tip-banner-icon {
+  background: #000000;
+  color: #ffe600;
+  border: 2px solid #ffe600;
+}
+
+body.high-contrast .kpi-card,
+body.high-contrast .table-card,
+body.high-contrast .panel-card,
+body.high-contrast .info-card,
+body.high-contrast .tip-banner,
+body.high-contrast .modal-dialog,
+body.high-contrast .detail-item,
+body.high-contrast .mini-history-item,
+body.high-contrast .user-dropdown,
+body.high-contrast .user-dropdown-header {
+  background: #0e0e0e;
+  color: #ffffff;
+  border: 2px solid #ffe600;
+  box-shadow: none;
+}
+
+body.high-contrast .alert-banner {
+  background: #1a1500;
+  border: 2px solid #ffe600;
+  color: #ffffff;
+}
+
+body.high-contrast .alert-banner-icon,
+body.high-contrast .info-card-icon,
+body.high-contrast .check-dot {
+  background: #ffe600;
+  color: #000000;
+}
+
+body.high-contrast .stock-table thead {
+  background: #000000;
+  color: #ffe600;
+  border-bottom: 2px solid #ffe600;
+}
+
+body.high-contrast .stock-table th {
+  color: #ffe600;
+}
+
+body.high-contrast .stock-table tbody tr {
+  background: #0e0e0e;
+  color: #ffffff;
+}
+
+body.high-contrast .stock-table tbody tr:hover {
+  background: #1d1d1d;
+}
+
+body.high-contrast .stock-table tbody tr.row-low-stock {
+  background: #2b0000;
+}
+
+body.high-contrast .stock-table td {
+  border-bottom: 1px solid #666666;
+  color: #ffffff;
+}
+
+body.high-contrast .status-pill--normal,
+body.high-contrast .status-pill--entrada {
+  background: #003814;
+  color: #7dff9b;
+  border: 2px solid #7dff9b;
+}
+
+body.high-contrast .status-pill--low,
+body.high-contrast .status-pill--saida {
+  background: #420000;
+  color: #ffe600;
+  border: 2px solid #ffe600;
+}
+
+body.high-contrast .form-control,
+body.high-contrast .form-select,
+body.high-contrast .filter-select,
+body.high-contrast .search-box input,
+body.high-contrast .input-icon-group input {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+body.high-contrast .form-control:focus,
+body.high-contrast .form-select:focus,
+body.high-contrast .filter-select:focus,
+body.high-contrast .search-box input:focus,
+body.high-contrast .input-icon-group input:focus {
+  border-color: #ffe600;
+  box-shadow: 0 0 0 3px rgba(255, 230, 0, 0.35);
+}
+
+body.high-contrast .btn-primary {
+  background: #ffe600;
+  color: #000000;
+  border: 2px solid #ffe600;
+}
+
+body.high-contrast .btn-outline,
+body.high-contrast .btn-soft,
+body.high-contrast .btn-detalhes,
+body.high-contrast .shortcut-btn {
+  background: #000000;
+  color: #ffe600;
+  border: 2px solid #ffe600;
+}
+
+body.high-contrast .btn-outline:hover,
+body.high-contrast .btn-soft:hover,
+body.high-contrast .btn-detalhes:hover,
+body.high-contrast .shortcut-btn:hover {
+  background: #ffe600;
+  color: #000000;
+}
+
+body.high-contrast .login-panel-wrapper {
+  background: #000000;
+}
+
+body.high-contrast .login-curve-bg path:first-child {
+  fill: #ffe600;
+}
+
+body.high-contrast .login-curve-bg path:last-child {
+  fill: #000000;
+}
+
+body.high-contrast .brand-subtitle,
+body.high-contrast .login-tip,
+body.high-contrast .login-divider,
+body.high-contrast .login-demo-hint {
+  color: #ffffff;
+  border-color: #ffe600;
+}
+
+body.high-contrast .page-bg-wave,
+body.high-contrast .sidebar-wave {
+  opacity: 0.2;
+}
+
+body.high-contrast :focus-visible {
+  outline: 3px solid #ffe600;
+  outline-offset: 2px;
+}

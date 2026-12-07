@@ -8,6 +8,15 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body data-page="login">
+  <div class="a11y-toolbar a11y-toolbar--floating" role="region" aria-label="Controles de acessibilidade">
+    <button type="button" id="a11yFontDec" class="a11y-btn" title="Diminuir fonte" aria-label="Diminuir tamanho da fonte">A-</button>
+    <button type="button" id="a11yFontReset" class="a11y-btn" title="Fonte padrão" aria-label="Tamanho padrão da fonte">A</button>
+    <button type="button" id="a11yFontInc" class="a11y-btn" title="Aumentar fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+    <button type="button" id="a11yContrastToggle" class="a11y-btn" aria-pressed="false" title="Alternar modo de alto contraste">
+      <span aria-hidden="true">&#9681;</span>
+      <span>Alto Contraste</span>
+    </button>
+  </div>
   <main class="login-page">
     <!-- Painel esquerdo com recorte curvo creme e borda dourada -->
     <section class="login-panel-wrapper">
