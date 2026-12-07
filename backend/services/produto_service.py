@@ -1,3 +1,4 @@
+import math
 from models.produto import ProdutoModel
 from models.movimentacao import MovimentacaoModel
 
@@ -9,7 +10,7 @@ class ProdutoService:
             numero = float(valor)
         except (TypeError, ValueError):
             raise ValueError(f"{campo} deve ser um número válido.")
-        if numero != numero:  # NaN check
+        if not math.isfinite(numero):
             raise ValueError(f"{campo} deve ser um número válido.")
         return numero
 
@@ -50,7 +51,7 @@ class ProdutoService:
     def cadastrar_ou_movimentar(dados: dict, usuario: str = "Administrador"):
         nome = (dados.get("nome") or "").strip()
         categoria = (dados.get("categoria") or "").strip()
-        unidade = (dados.get("unidade") or "").strip()
+        unidade = (dados.get("unidade") or "").strip().lower()
         tipo_mov = (dados.get("tipo_movimentacao") or "entrada").strip().lower()
         observacao = (dados.get("observacao") or "").strip()
 
@@ -145,7 +146,7 @@ class ProdutoService:
 
         nome = (dados.get("nome") or existente["nome"]).strip()
         categoria = (dados.get("categoria") or existente["categoria"]).strip()
-        unidade = (dados.get("unidade") or existente["unidade"]).strip()
+        unidade = (dados.get("unidade") or existente["unidade"]).strip().lower()
         estoque_minimo = ProdutoService._parse_numero(
             dados.get("estoque_minimo", existente["estoque_minimo"]), "Estoque mínimo"
         )

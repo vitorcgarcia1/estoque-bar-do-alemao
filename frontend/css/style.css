@@ -1554,4 +1554,21 @@ textarea {
   .form-grid {
     grid-template-columns: 1fr;
   }
+
+  .alert-banner,
+  .tip-banner {
+    align-items: flex-start;
+    padding: 14px 15px;
+  }
+
+  .stock-table th,
+  .stock-table td {
+    padding: 12px 14px;
+    font-size: 0.86rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
